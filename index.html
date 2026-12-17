@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zulli: o saldo certo, dito com calma</title>
+<meta name="description" content="Assistente de finanças pessoais em português. A Sofia conversa, as regras fazem as contas e nada é gravado sem confirmação.">
+<meta name="theme-color" content="#f6f0e8">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Zulli: o saldo certo, dito com calma">
+<meta property="og:description" content="Um assistente de finanças pessoais com cara de escrivaninha, conversa no Telegram e contas feitas por regras testadas.">
+<meta property="og:url" content="https://theneus2000.github.io/zulli-vitrine/">
+<meta property="og:image" content="https://theneus2000.github.io/zulli-vitrine/imagens/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marca do Zulli ao lado da tela Hoje, com dados fictícios">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://theneus2000.github.io/zulli-vitrine/">
+<link rel="icon" href="imagens/icone.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script>try{if(localStorage.getItem("zulli-vitrine.tema")==="noite")document.documentElement.dataset.theme="dark"}catch{}</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<svg hidden aria-hidden="true"><symbol id="marca" viewBox="0 0 64 64"><path d="M7 33.5C15.5 33.5 20 36.5 23.6 44C26.4 49.8 28.6 53.5 32 53.5C35.4 53.5 37.6 49.8 40.4 44C44 36.5 48.5 33.5 57 33.5" fill="none" stroke="currentColor" stroke-width="5.6"/><path fill-rule="evenodd" d="M20.6 30.4C25.6 27.4 26.2 21.6 26.8 15.6C27.4 9.6 30.8 5.6 35.6 5.6C40.6 5.6 44.6 9.6 44.6 15.2C44.6 24.4 35.8 30.4 20.6 30.4ZM32 24.6C37.2 23.6 39.6 19.8 39.6 15.6C39.6 12.6 37.8 10.6 35.5 10.6C33 10.6 32.2 13 32 15.6C31.8 18.8 31.8 21.8 32 24.6Z" fill="currentColor"/><circle cx="50.5" cy="22" r="4.4" fill="var(--cor-marca)"/></symbol></svg>
+
+<header class="topo">
+  <a class="nome" href="#conteudo"><svg aria-hidden="true"><use href="#marca"/></svg>zulli</a>
+  <nav aria-label="Seções">
+    <a href="#telas">Telas</a>
+    <a href="#sofia">Sofia</a>
+    <a href="#bastidores">Bastidores</a>
+  </nav>
+  <button class="tema" type="button" hidden>Ver à noite</button>
+</header>
+
+<main id="conteudo">
+  <section class="abertura">
+    <h1>O saldo certo, <em>dito com calma.</em></h1>
+    <div class="abertura-texto">
+      <p>O Zulli é um assistente de finanças pessoais que mostra quanto dá para gastar hoje, já descontando as contas, os envelopes e o cartão.</p>
+      <a class="botao" href="#telas">Ver as telas</a>
+    </div>
+    <figure class="tela-principal">
+      <a href="imagens/hoje-dia.webp" data-ampliar="hoje" data-titulo="Hoje">
+        <img class="so-dia" src="imagens/hoje-dia.webp" width="2000" height="1250" alt="Tela Hoje: um calendário de mesa mostra quanto dá para gastar no dia, ao lado de uma carteira com os saldos por banco e dos avisos da Sofia" fetchpriority="high">
+        <img class="so-noite" src="imagens/hoje-noite.webp" width="2000" height="1250" alt="Tela Hoje no tema noite, com a mesma mesa iluminada por uma luminária" loading="lazy">
+      </a>
+      <figcaption>Todas as telas desta página usam bancos e valores fictícios.</figcaption>
+    </figure>
+  </section>
+
+  <section class="promessa" aria-labelledby="t-promessa">
+    <h2 id="t-promessa">A IA conversa. As regras contam. Você confirma.</h2>
+    <div class="promessa-grade">
+      <ol class="passos">
+        <li><h3>Você fala do seu jeito</h3><p>“Mercado 45,90 ontem” no Telegram vira uma proposta com valor, data, conta e categoria.</p></li>
+        <li><h3>As regras fazem as contas</h3><p>Saldo, faturas e reservas saem de funções testadas. O mesmo dado dá sempre o mesmo número.</p></li>
+        <li><h3>O toque final é seu</h3><p>A proposta só é gravada depois do Confirmar. Se mudar de ideia, <code>/desfazer</code> resolve.</p></li>
+      </ol>
+      <div class="conversa" role="group" aria-label="Exemplo de conversa com a Sofia no Telegram">
+        <p class="conversa-topo"><svg aria-hidden="true"><use href="#marca"/></svg><span><strong>Sofia</strong> no Telegram</span></p>
+        <p class="fala fala-voce">mercado 45,90 ontem no aurora</p>
+        <div class="fala fala-sofia">
+          <p><strong>Despesa: mercado</strong><br>R$ 45,90, ontem<br>Conta: Banco Aurora<br>Categoria: Mercado</p>
+          <p class="teclas" aria-label="Opções oferecidas"><span class="tecla-forte">Confirmar</span><span>Trocar conta</span><span>Trocar categoria</span></p>
+        </div>
+        <p class="gravado">✓ Lançado depois da confirmação</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="telas" class="telas" aria-labelledby="t-telas">
+    <div class="cabeca">
+      <h2 id="t-telas">Uma escrivaninha para o seu dinheiro</h2>
+      <p>Cada assunto virou um objeto que já diz o que faz. Toque em uma tela para ver inteira.</p>
+    </div>
+    <div class="galeria">
+      <article>
+        <a href="imagens/compromissos-dia.webp" data-ampliar="compromissos" data-titulo="Compromissos">
+          <img class="so-dia" src="imagens/compromissos-dia-recorte.webp" width="920" height="690" loading="lazy" alt="Tela Compromissos: caderno com o calendário de dezembro e canhotos das contas a vencer">
+          <img class="so-noite" src="imagens/compromissos-noite-recorte.webp" width="920" height="690" loading="lazy" alt="Tela Compromissos à noite: caderno com o calendário de dezembro e canhotos das contas a vencer">
+        </a>
+        <h3>Compromissos</h3>
+        <p>Um caderno marca o que já foi pago e os canhotos mostram o que vence a seguir.</p>
+      </article>
+      <article>
+        <a href="imagens/orcamento-dia.webp" data-ampliar="orcamento" data-titulo="Orçamento">
+          <img class="so-dia" src="imagens/orcamento-dia-recorte.webp" width="920" height="690" loading="lazy" alt="Tela Orçamento: ampulheta ao lado de um medidor com o gasto do mês">
+          <img class="so-noite" src="imagens/orcamento-noite-recorte.webp" width="920" height="690" loading="lazy" alt="Tela Orçamento à noite: ampulheta ao lado de um medidor com o gasto do mês">
+        </a>
+        <h3>Orçamento</h3>
+        <p>A ampulheta mede o mês e o ponteiro mede o gasto. Comparar os dois leva um segundo.</p>
+      </article>
+      <article>
+        <a href="imagens/previsao-dia.webp" data-ampliar="previsao" data-titulo="Previsão">
+          <img class="so-dia" src="imagens/previsao-dia-recorte.webp" width="920" height="690" loading="lazy" alt="Tela Previsão: relógio de mesa com a curva do saldo previsto até maio">
+          <img class="so-noite" src="imagens/previsao-noite-recorte.webp" width="920" height="690" loading="lazy" alt="Tela Previsão à noite: relógio de mesa com a curva do saldo previsto até maio">
+        </a>
+        <h3>Previsão</h3>
+        <p>O saldo dos próximos seis meses, em cenário conservador, base ou otimista.</p>
+      </article>
+      <article>
+        <a href="imagens/fechamento-dia.webp" data-ampliar="fechamento" data-titulo="Fechamento do mês">
+          <img class="so-dia" src="imagens/fechamento-dia-recorte.webp" width="920" height="690" loading="lazy" alt="Tela Fechamento do mês: balança de dois pratos comparando entradas e saídas de novembro">
+          <img class="so-noite" src="imagens/fechamento-noite-recorte.webp" width="920" height="690" loading="lazy" alt="Tela Fechamento do mês à noite: balança de dois pratos comparando entradas e saídas de novembro">
+        </a>
+        <h3>Fechamento do mês</h3>
+        <p>A balança pesa o que entrou contra o que saiu, com o resumo impresso ao lado.</p>
+      </article>
+      <article>
+        <a href="imagens/dividas-dia.webp" data-ampliar="dividas" data-titulo="Dívidas">
+          <img class="so-dia" src="imagens/dividas-dia-recorte.webp" width="920" height="690" loading="lazy" alt="Tela Dívidas: peso de ferro com o total devido e o cartão de cada dívida">
+          <img class="so-noite" src="imagens/dividas-noite-recorte.webp" width="920" height="690" loading="lazy" alt="Tela Dívidas à noite: peso de ferro com o total devido e o cartão de cada dívida">
+        </a>
+        <h3>Dívidas</h3>
+        <p>O peso total, a data em que tudo acaba e qual dívida atacar primeiro.</p>
+      </article>
+      <article>
+        <a href="imagens/patrimonio-dia.webp" data-ampliar="patrimonio" data-titulo="Patrimônio">
+          <img class="so-dia" src="imagens/patrimonio-dia-recorte.webp" width="920" height="690" loading="lazy" alt="Tela Patrimônio: planta em vaso de barro ao lado de um quadro com o gráfico do patrimônio">
+          <img class="so-noite" src="imagens/patrimonio-noite-recorte.webp" width="920" height="690" loading="lazy" alt="Tela Patrimônio à noite: planta em vaso de barro ao lado de um quadro com o gráfico do patrimônio">
+        </a>
+        <h3>Patrimônio</h3>
+        <p>A planta cresce com a reserva de longo prazo. O quadro mostra a evolução.</p>
+      </article>
+    </div>
+    <div class="bolso">
+      <div class="bolso-texto">
+        <h3>No celular, a mesma mesa</h3>
+        <p>O site pode ser instalado pelo navegador e abre como um aplicativo. É onde o Zulli mais é usado.</p>
+      </div>
+      <div class="bolso-telas">
+        <img src="imagens/compromissos-dia-cel.webp" width="600" height="1298" loading="lazy" alt="Compromissos no celular, com o calendário do mês">
+        <img src="imagens/envelopes-dia-cel.webp" width="600" height="1298" loading="lazy" alt="Envelopes no celular, com a reserva de emergência">
+        <img src="imagens/orcamento-dia-cel.webp" width="600" height="1298" loading="lazy" alt="Orçamento no celular, com ampulheta e medidor">
+      </div>
+    </div>
+  </section>
+
+  <section id="sofia" class="equipe" aria-labelledby="t-sofia">
+    <div class="equipe-sofia">
+      <svg aria-hidden="true"><use href="#marca"/></svg>
+      <h2 id="t-sofia">A Sofia coordena dez especialistas</h2>
+      <p>Ela chama as especialistas de meninas. Cada uma cuida de um assunto e entrega uma análise pronta. A Sofia escolhe o que merece atenção, com um limite diário de avisos.</p>
+    </div>
+    <dl class="meninas">
+      <div><dt>Diva</dt><dd>Despesas e categorias</dd></div>
+      <div><dt>Pat</dt><dd>Destino de cada entrada</dd></div>
+      <div><dt>Aida</dt><dd>Dívidas e ordem de quitação</dd></div>
+      <div><dt>Jade</dt><dd>Reserva de emergência</dd></div>
+      <div><dt>Rosa</dt><dd>Cartão e faturas</dd></div>
+      <div><dt>Lia</dt><dd>Metas e longo prazo</dd></div>
+      <div><dt>Vera</dt><dd>Duplicadas e tarifas no extrato</dd></div>
+      <div><dt>Iris</dt><dd>Previsão e cenários “e se”</dd></div>
+      <div><dt>Cora</dt><dd>Contas a pagar e a receber</dd></div>
+      <div><dt>Flora</dt><dd>O que outros devem a você</dd></div>
+    </dl>
+  </section>
+
+  <section id="bastidores" class="bastidores" aria-labelledby="t-bastidores">
+    <div class="cabeca">
+      <h2 id="t-bastidores">Por baixo da madeira</h2>
+      <p>O Zulli roda em produção para uma pessoa. O código é privado; estas são as decisões que o sustentam.</p>
+    </div>
+    <div class="decisoes">
+      <article><h3>Dinheiro em centavos inteiros</h3><p>Nenhum cálculo usa número quebrado. O saldo parte de uma abertura, e toda correção é um ajuste com motivo.</p></article>
+      <article><h3>Conferiu, travou</h3><p>Quando o saldo bate com o do banco, o período fica travado para a tela, o bot e a importação.</p></article>
+      <article><h3>Módulos com fronteira</h3><p>Cada assunto é dono das suas tabelas. Um teste barra quem tenta importar por dentro do vizinho.</p></article>
+      <article><h3>A IA fica fora da conta</h3><p>Ela interpreta frases e explica resultados. Os números chegam prontos do código.</p></article>
+      <article><h3>Extrato entra por arquivo</h3><p>OFX e CSV passam por uma prévia que separa duplicadas antes de gravar. Não há conexão com bancos.</p></article>
+      <article><h3>Backup que é testado</h3><p>Toda noite o banco é copiado e a restauração é conferida na mesma execução.</p></article>
+    </div>
+    <p class="numeros"><strong>25</strong> módulos, <strong>186</strong> arquivos de teste e <strong>45</strong> migrações de banco em dezembro de 2026.</p>
+    <p class="pilha">Next.js 16, React 19, TypeScript, Tailwind CSS 4, Drizzle, Postgres no Supabase, Vercel, Telegram, Claude e Vitest.</p>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p><strong>zulli</strong> é um projeto pessoal de <a href="https://github.com/Theneus2000">Theneus2000</a>. Não há cadastro aberto.</p>
+  <p>Fonte Plus Jakarta Sans, sob a <a href="fontes/OFL.txt">licença OFL</a>.</p>
+</footer>
+
+<dialog class="ampliada" aria-labelledby="ampliada-titulo">
+  <div class="ampliada-barra"><p id="ampliada-titulo"></p><button type="button">Fechar</button></div>
+  <div class="ampliada-tela"><img alt=""></div>
+</dialog>
+<script src="pagina.js" defer></script>
+</body>
+</html>
