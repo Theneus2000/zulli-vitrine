@@ -20,7 +20,7 @@
 <link rel="icon" href="imagens/icone.svg" type="image/svg+xml">
 <link rel="preload" href="fontes/jakarta.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
-<script>try{if(localStorage.getItem("zulli-vitrine.tema")==="noite")document.documentElement.dataset.theme="dark"}catch{}</script>
+<script>try{if(localStorage.getItem("zulli-vitrine.tema")==="noite")document.documentElement.dataset.theme="dark"}catch{}if(!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&performance.getEntriesByType("navigation")[0]?.type!=="back_forward")document.documentElement.dataset.cena=""</script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -35,6 +35,35 @@
   </nav>
   <button class="tema" type="button" hidden>Ver à noite</button>
 </header>
+
+<div class="cena" aria-hidden="true">
+  <div class="cena-fundo"></div>
+  <div class="cena-marca">
+    <svg viewBox="0 0 64 64">
+      <g class="gesto-corpo">
+      <g class="gesto-bracos"><path class="cena-bracos" pathLength="1" d="M7 33.5C15.5 33.5 20 36.5 23.6 44C26.4 49.8 28.6 53.5 32 53.5C35.4 53.5 37.6 49.8 40.4 44C44 36.5 48.5 33.5 57 33.5" fill="none" stroke="currentColor" stroke-width="5.6"/></g>
+      <g class="gesto-cabeca"><path class="cena-cabeca" fill-rule="evenodd" d="M20.6 30.4C25.6 27.4 26.2 21.6 26.8 15.6C27.4 9.6 30.8 5.6 35.6 5.6C40.6 5.6 44.6 9.6 44.6 15.2C44.6 24.4 35.8 30.4 20.6 30.4ZM32 24.6C37.2 23.6 39.6 19.8 39.6 15.6C39.6 12.6 37.8 10.6 35.5 10.6C33 10.6 32.2 13 32 15.6C31.8 18.8 31.8 21.8 32 24.6Z" fill="currentColor"/></g>
+      <g class="gesto-moeda"><circle class="cena-moeda" cx="50.5" cy="22" r="4.4" fill="var(--cor-marca)"/></g>
+      </g>
+    </svg>
+    <span class="cena-nome">zulli</span>
+  </div>
+</div>
+<script>
+(() => {
+  if (!("cena" in document.documentElement.dataset)) return;
+  const marca = document.querySelector(".cena-marca");
+  const medir = () => {
+    const destino = document.querySelector(".nome").getBoundingClientRect();
+    marca.style.setProperty("--voo-x", `${destino.left - marca.offsetLeft}px`);
+    marca.style.setProperty("--voo-y", `${destino.top + destino.height / 2 - marca.offsetTop - marca.offsetHeight / 2}px`);
+    marca.style.setProperty("--voo-escala", destino.width / marca.offsetWidth);
+  };
+  medir();
+  document.fonts.ready.then(medir);
+  addEventListener("resize", medir);
+})();
+</script>
 
 <main id="conteudo">
   <section class="abertura">

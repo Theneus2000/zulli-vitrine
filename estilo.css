@@ -29,6 +29,7 @@
   --sombra-lg: inset 0 1px 0 0 rgb(255 255 255 / 0.8), 0 4px 8px 0 rgb(92 56 30 / 0.07), 0 26px 50px -14px rgb(92 56 30 / 0.26);
   --sombra-botao: inset 0 1px 0 0 rgb(255 255 255 / 0.18), 0 1px 2px 0 rgb(92 56 30 / 0.3), 0 6px 14px -6px rgb(138 82 54 / 0.55);
   --curva: cubic-bezier(0.23, 1, 0.32, 1);
+  --curva-movimento: cubic-bezier(0.77, 0, 0.175, 1);
   --margem: clamp(20px, 4vw, 64px);
 }
 
@@ -102,6 +103,69 @@ code { font: 500 0.9em ui-monospace, Consolas, monospace; }
 .botao:active, .tema:active, .ampliada button:active { transform: scale(0.97); }
 .botao { background: var(--cor-acao); color: var(--cor-acao-texto); box-shadow: var(--sombra-botao); }
 .tema, .ampliada button { background: var(--cor-secundaria); color: var(--cor-secundaria-texto); }
+
+.cena { display: none; }
+[data-cena] .cena { --partida: 2300ms; position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden; animation: cena-sumir 1ms linear 2950ms both; }
+.cena-fundo { position: absolute; inset: 0; background: var(--cor-fundo); animation: apagar 450ms ease 2400ms both; }
+.cena-marca {
+  position: relative; display: flex; align-items: center; gap: 0.4545em;
+  font-size: clamp(3.5rem, 13vw, 6.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.02em;
+  transform-origin: 0 50%; will-change: transform;
+  animation: cena-voar 650ms var(--curva-movimento) var(--partida) both;
+}
+.cena-marca svg { width: 1.6364em; height: 1.6364em; overflow: visible; }
+.cena-bracos { stroke-dasharray: 1 1; animation: cena-tracar 640ms var(--curva-movimento) 80ms both; }
+.cena-cabeca { transform-box: fill-box; transform-origin: 0 100%; animation: cena-brotar 460ms var(--curva) 480ms both; }
+.cena-moeda { transform-box: fill-box; transform-origin: center; animation: cena-pousar 480ms cubic-bezier(0.34, 1.56, 0.64, 1) 740ms both; }
+.cena [class^="gesto-"] { transform-box: view-box; animation: 900ms linear 1360ms both; }
+.cena .gesto-corpo { transform-origin: 32px 53.5px; animation-name: gesto-corpo; }
+.cena .gesto-bracos { transform-origin: 32px 53.5px; animation-name: gesto-bracos; }
+.cena .gesto-cabeca { transform-origin: 23px 30px; animation-name: gesto-cabeca; }
+.cena .gesto-moeda { transform-origin: 50.5px 22px; animation-name: gesto-moeda; }
+.cena-nome { animation: cena-dizer 460ms var(--curva) 820ms both; }
+[data-cena] .topo .nome { animation: acender 1ms linear 2950ms both; }
+[data-cena] .topo nav, [data-cena] .topo .tema { animation: acender 400ms ease 2750ms both; }
+[data-cena] .abertura h1 { animation: subir 600ms var(--curva) 2780ms both; }
+[data-cena] .abertura-texto { animation: subir 600ms var(--curva) 2850ms both; }
+[data-cena] .tela-principal { animation: chegar 900ms var(--curva) 2930ms both; }
+[data-cena] .promessa { animation: acender 500ms ease 3100ms both; }
+
+@keyframes cena-tracar { from { stroke-dasharray: 0 1; stroke-dashoffset: -0.5; } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+@keyframes gesto-corpo {
+  0%, 100% { transform: none; animation-timing-function: ease-out; }
+  16% { transform: scale(1.04, 0.91); animation-timing-function: var(--curva); }
+  34% { transform: translateY(-2px) scale(0.98, 1.05) rotate(2deg); animation-timing-function: ease-in-out; }
+  66% { transform: rotate(2deg); animation-timing-function: ease-out; }
+  78% { transform: scale(1.03, 0.94) rotate(1deg); animation-timing-function: ease-in-out; }
+}
+@keyframes gesto-bracos {
+  0%, 100% { transform: none; animation-timing-function: ease-out; }
+  16% { transform: scaleY(0.88); animation-timing-function: var(--curva); }
+  32% { transform: scaleY(1.2); animation-timing-function: ease-in-out; }
+  66% { transform: scaleY(1.1); animation-timing-function: ease-out; }
+  78% { transform: scaleY(0.92); animation-timing-function: ease-in-out; }
+}
+@keyframes gesto-cabeca {
+  0%, 100% { transform: none; animation-timing-function: ease-in-out; }
+  16% { transform: rotate(7deg); animation-timing-function: ease-in-out; }
+  46% { transform: rotate(-11deg); animation-timing-function: ease-in-out; }
+  76% { transform: rotate(6deg); animation-timing-function: ease-in-out; }
+}
+@keyframes gesto-moeda {
+  0%, 100% { transform: none; animation-timing-function: ease-out; }
+  16% { transform: translateY(3px); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  46% { transform: translateY(-24px); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); }
+  76% { transform: translateY(3px); animation-timing-function: ease-in-out; }
+}
+@keyframes cena-brotar { from { opacity: 0; transform: rotate(-14deg) scale(0.7); } }
+@keyframes cena-pousar { from { opacity: 0; transform: translateY(-16px); } }
+@keyframes cena-dizer { from { opacity: 0; transform: translateX(-0.18em); } }
+@keyframes cena-voar { to { transform: translate(var(--voo-x, 0), var(--voo-y, 0)) scale(var(--voo-escala, 1)); } }
+@keyframes cena-sumir { to { visibility: hidden; } }
+@keyframes apagar { to { opacity: 0; } }
+@keyframes acender { from { opacity: 0; } }
+@keyframes subir { from { opacity: 0; transform: translateY(24px); } }
+@keyframes chegar { from { opacity: 0; transform: translateY(72px) scale(0.97); } }
 
 main > section { max-width: 1440px; margin-inline: auto; padding: clamp(64px, 9vw, 128px) var(--margem) 0; }
 
@@ -195,5 +259,6 @@ figcaption { margin-top: 16px; font-size: 0.9375rem; color: var(--cor-texto-suav
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .cena { display: none !important; }
 }

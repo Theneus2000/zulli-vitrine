@@ -42,3 +42,19 @@ janela.querySelector("button").addEventListener("click", () => janela.close());
 janela.addEventListener("click", (evento) => {
   if (evento.target === janela) janela.close();
 });
+
+if ("cena" in raiz.dataset) {
+  const PARTIDA = 2300;
+  const gestos = ["pointerdown", "keydown", "wheel", "touchmove"];
+  const adiantar = () => {
+    for (const a of document.getAnimations()) {
+      if (a.currentTime !== null && a.currentTime < PARTIDA) a.currentTime = PARTIDA;
+    }
+  };
+  for (const g of gestos) addEventListener(g, adiantar, { once: true, passive: true });
+  document.querySelector(".tela-principal").addEventListener("animationend", (evento) => {
+    if (evento.target !== evento.currentTarget) return;
+    for (const g of gestos) removeEventListener(g, adiantar);
+    delete raiz.dataset.cena;
+  });
+}
